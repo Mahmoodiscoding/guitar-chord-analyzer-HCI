@@ -72,7 +72,7 @@
       </div>
 
       <div class="action-stack">
-        <button type="button" id="start-listening-btn" class="action-btn">start listening</button>
+        <button type="button" class="action-btn trigger-listening-btn">start listening</button>
         <button type="button" id="simulate-live-error-btn" class="subtle-link-btn">simulate mic permission error</button>
       </div>
     </section>
@@ -131,7 +131,7 @@
       </div>
 
       <div class="action-stack">
-        <button type="button" class="action-btn error-btn" data-nav="screen-02-live">
+        <button type="button" class="action-btn error-btn trigger-listening-btn">
           <span class="btn-inline-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <rect x="9" y="2" width="6" height="11" rx="3" />
@@ -238,7 +238,7 @@
       </div>
 
       <div class="action-stack">
-        <button type="button" id="analyze-recording-btn" class="action-btn">analyze recording</button>
+        <button type="button" class="action-btn analyze-recording-trigger">analyze recording</button>
         <div class="demo-error-row">
           <button type="button" class="subtle-link-btn" data-nav="screen-05-1-empty">empty error</button>
           <button type="button" class="subtle-link-btn" data-nav="screen-05-2-incompatible">incompatible error</button>
@@ -258,7 +258,7 @@
         <p class="subtitle">choose a recording of an isolated guitar to identify the played chords:</p>
       </header>
 
-      <button type="button" class="upload-panel error-panel" role="alert" data-nav="screen-05-recording">
+      <div class="upload-panel error-panel" role="alert">
         <span class="status-ring small-ring error-ring">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M9 18V5l12-2v13" />
@@ -267,7 +267,7 @@
           </svg>
         </span>
         <span class="error-highlight upload-text">error, please select an audio file</span>
-      </button>
+      </div>
 
       <div class="formats-block">
         <p class="formats-label">supported audio formats:</p>
@@ -275,7 +275,7 @@
       </div>
 
       <div class="action-stack">
-        <button type="button" class="action-btn" data-nav="screen-05-recording">analyze recording</button>
+        <button type="button" class="action-btn analyze-recording-trigger">analyze recording</button>
       </div>
     </section>
 
@@ -291,7 +291,7 @@
         <p class="subtitle">choose a recording of an isolated guitar to identify the played chords:</p>
       </header>
 
-      <button type="button" class="upload-panel error-panel" role="alert" data-nav="screen-05-recording">
+      <div class="upload-panel error-panel" role="alert">
         <span class="status-ring small-ring error-ring">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M9 18V5l12-2v13" />
@@ -304,10 +304,10 @@
           please choose one of the formats listed below:<br />
           <strong class="error-highlight">mp3, wav, flac</strong>
         </span>
-      </button>
+      </div>
 
       <div class="action-stack push-bottom">
-        <button type="button" class="action-btn" data-nav="screen-05-recording">analyze recording</button>
+        <button type="button" class="action-btn analyze-recording-trigger">analyze recording</button>
       </div>
     </section>
 
@@ -365,13 +365,18 @@
     <!-- 07 - subsequent chord suggestion -->
     <section id="screen-07-suggestion" class="screen" data-screen="07 - subsequent chord suggestion">
       <header class="screen-header">
+        <button type="button" class="back-btn" data-back aria-label="Go back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
         <h1 class="display-title">subsequent chord suggestion</h1>
         <p id="starting-chord-label" class="subtitle">starting chord: Cmaj7</p>
       </header>
 
       <div class="suggestion-cards">
-        <button type="button" class="suggestion-card" data-select-chord="Amin">Amin</button>
-        <button type="button" class="suggestion-card" data-select-chord="Cadd9">Cadd9</button>
+        <div class="suggestion-card" aria-disabled="true">Amin</div>
+        <div class="suggestion-card" aria-disabled="true">Cadd9</div>
       </div>
 
       <div class="action-stack push-bottom">
