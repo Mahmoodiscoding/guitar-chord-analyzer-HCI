@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guitar Chord Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell" aria-label="Guitar Chord Analyzer">
+    <!-- 01 - home -->
+    <section id="screen-01-home" class="screen active" data-screen="01 - home">
+      <header class="screen-header no-back">
+        <h1 class="display-title">guitar chord analyzer</h1>
+        <p class="subtitle">identify guitar chords from live or prerecorded audio</p>
+      </header>
+
+      <div class="home-actions">
+        <button type="button" class="mode-card-btn" data-nav="screen-02-live">
+          <span class="icon-wrap" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="2" width="6" height="11" rx="3" />
+              <path d="M5 10v1a7 7 0 0 0 14 0v-1" />
+              <line x1="12" y1="18" x2="12" y2="22" />
+              <line x1="8" y1="22" x2="16" y2="22" />
+            </svg>
+          </span>
+          <span class="btn-label">analyze live audio</span>
+        </button>
+
+        <button type="button" class="mode-card-btn" data-nav="screen-05-recording">
+          <span class="icon-wrap" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13" />
+              <circle cx="6" cy="18" r="3" />
+              <circle cx="18" cy="16" r="3" />
+            </svg>
+          </span>
+          <span class="btn-label">analyze a recording</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 02 - live chord analysis -->
+    <section id="screen-02-live" class="screen" data-screen="02 - live chord analysis">
+      <header class="screen-header">
+        <button type="button" class="back-btn" data-back aria-label="Go back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+        <h1 class="display-title">live chord analysis</h1>
+        <p class="subtitle">play a chord on your guitar to identify it</p>
+      </header>
+
+      <div class="status-panel">
+        <div class="status-ring">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="2" width="6" height="11" rx="3" />
+            <path d="M5 10v1a7 7 0 0 0 14 0v-1" />
+            <line x1="12" y1="18" x2="12" y2="22" />
+            <line x1="8" y1="22" x2="16" y2="22" />
+          </svg>
+        </div>
+        <span class="status-text">ready to listen</span>
+      </div>
+
+      <div class="action-stack">
+        <button type="button" id="start-listening-btn" class="action-btn">start listening</button>
+        <button type="button" id="simulate-live-error-btn" class="subtle-link-btn">simulate mic permission error</button>
+      </div>
+    </section>
+
+    <!-- 02.1 - live chord analysis listening screen -->
+    <section id="screen-02-1-listening" class="screen" data-screen="02.1 - live chord analysis listening screen">
+      <header class="screen-header">
+        <button type="button" class="back-btn" data-back aria-label="Go back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+        <h1 class="display-title">live chord analysis</h1>
+        <p class="subtitle">play a chord on your guitar to identify it</p>
+      </header>
+
+      <div class="status-panel active-listening">
+        <div class="status-ring pulse">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="2" width="6" height="11" rx="3" />
+            <path d="M5 10v1a7 7 0 0 0 14 0v-1" />
+            <line x1="12" y1="18" x2="12" y2="22" />
+            <line x1="8" y1="22" x2="16" y2="22" />
+          </svg>
+        </div>
+        <span class="status-text">listening..</span>
+      </div>
+
+      <p class="note-caption">NOTE: Play one chord at a time</p>
+    </section>
+
+    <!-- 02.2 - live chord analysis error screen -->
+    <section id="screen-02-2-live-error" class="screen" data-screen="02.2 - live chord analysis error screen">
+      <header class="screen-header">
+        <button type="button" class="back-btn" data-back aria-label="Go back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+        <h1 class="display-title">live chord analysis</h1>
+        <p class="subtitle">play a chord on your guitar to identify it</p>
+      </header>
+
+      <div class="status-panel error-panel" role="alert">
+        <div class="status-ring error-ring">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="2" width="6" height="11" rx="3" />
+            <path d="M5 10v1a7 7 0 0 0 14 0v-1" />
+            <line x1="12" y1="18" x2="12" y2="22" />
+            <line x1="8" y1="22" x2="16" y2="22" />
+          </svg>
+        </div>
+        <p class="error-copy">
+          <span class="error-highlight">error, check microphone permissions and try again</span>
+        </p>
+      </div>
+
+      <div class="action-stack">
+        <button type="button" class="action-btn error-btn" data-nav="screen-02-live">
+          <span class="btn-inline-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="2" width="6" height="11" rx="3" />
+              <path d="M5 10v1a7 7 0 0 0 14 0v-1" />
+              <line x1="12" y1="18" x2="12" y2="22" />
+              <line x1="8" y1="22" x2="16" y2="22" />
+            </svg>
+          </span>
+          <span class="error-highlight">try again</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 03 - live chord analysis success -->
+    <section id="screen-03-live-success" class="screen" data-screen="03 - live chord analysis success">
+      <header class="screen-header">
+        <button type="button" class="back-btn" data-back aria-label="Go back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+        <h1 class="display-title">identified chord</h1>
+        <p class="subtitle">the chord you played was identified</p>
+      </header>
+
+      <div class="detected-card">
+        <span class="detected-label">the chord was detected</span>
+        <strong class="detected-chord" data-chord-name="Cmaj7">Cmaj7</strong>
+      </div>
+
+      <div class="action-stack compact-gap">
+        <button type="button" class="action-btn" data-nav="screen-07-suggestion">suggest subsequent chord</button>
+        <button type="button" class="action-btn" data-nav="screen-02-live">analyze another chord</button>
+        <button type="button" class="action-btn" data-nav="screen-04-details">view chord details</button>
+        <button type="button" class="action-btn" data-nav="screen-01-home">go home</button>
+      </div>
+    </section>
+
+    <!-- 04 - chord details -->
+    <section id="screen-04-details" class="screen" data-screen="04 - chord details">
+      <header class="screen-header">
+        <button type="button" class="back-btn" data-back aria-label="Go back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+        <h1 class="display-title">chord details</h1>
+      </header>
+
+      <div class="chord-banner-card">
+        <strong class="detected-chord" id="details-chord-name">Cmaj7</strong>
+      </div>
+
+      <div class="section-block">
+        <h2 class="section-heading">notes in this chord:</h2>
+        <div id="chord-notes-grid" class="notes-grid">
+          <div class="note-tile">C</div>
+          <div class="note-tile">E</div>
+          <div class="note-tile">G</div>
+          <div class="note-tile">B</div>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h2 class="section-heading-bold">Chord information</h2>
+        <p id="details-root" class="meta-line">chord root: C</p>
+        <p id="details-quality" class="meta-line">chord quality: Major Seventh</p>
+      </div>
+
+      <div class="action-stack compact-gap">
+        <button type="button" class="action-btn" data-nav="screen-07-suggestion">suggest subsequent chord</button>
+        <button type="button" class="action-btn" data-nav="screen-02-live">analyze another chord</button>
+        <button type="button" class="action-btn" data-nav="screen-01-home">go home</button>
+      </div>
+    </section>
+
+    <!-- 05 - recording analyzer -->
+    <section id="screen-05-recording" class="screen" data-screen="05 - recording analyzer">
+      <header class="screen-header">
+        <button type="button" class="back-btn" data-back aria-label="Go back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+        <h1 class="display-title">recording analyzer</h1>
+        <p class="subtitle">choose a recording of an isolated guitar to identify the played chords:</p>
+      </header>
+
+      <label for="audio-file-input" class="upload-panel" id="upload-dropzone">
+        <span class="status-ring small-ring">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13" />
+            <circle cx="6" cy="18" r="3" />
+            <circle cx="18" cy="16" r="3" />
+          </svg>
+        </span>
+        <span id="selected-file-label" class="upload-text">choose an audio file from your device</span>
+        <input type="file" id="audio-file-input" accept=".mp3,.wav,.flac,audio/mpeg,audio/wav,audio/flac" hidden />
+      </label>
+
+      <div class="formats-block">
+        <p class="formats-label">supported audio formats:</p>
+        <span class="format-pill">mp3, wav, flac</span>
+      </div>
+
+      <div class="action-stack">
+        <button type="button" id="analyze-recording-btn" class="action-btn">analyze recording</button>
+        <div class="demo-error-row">
+          <button type="button" class="subtle-link-btn" data-nav="screen-05-1-empty">empty error</button>
+          <button type="button" class="subtle-link-btn" data-nav="screen-05-2-incompatible">incompatible error</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05.1 - recording analyzer empty/failed state -->
+    <section id="screen-05-1-empty" class="screen" data-screen="05.1 - recording analyzer empty/failed state">
+      <header class="screen-header">
+        <button type="button" class="back-btn" data-back aria-label="Go back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+        <h1 class="display-title">recording analyzer</h1>
+        <p class="subtitle">choose a recording of an isolated guitar to identify the played chords:</p>
+      </header>
+
+      <button type="button" class="upload-panel error-panel" role="alert" data-nav="screen-05-recording">
+        <span class="status-ring small-ring error-ring">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13" />
+            <circle cx="6" cy="18" r="3" />
+            <circle cx="18" cy="16" r="3" />
+          </svg>
+        </span>
+        <span class="error-highlight upload-text">error, please select an audio file</span>
+      </button>
+
+      <div class="formats-block">
+        <p class="formats-label">supported audio formats:</p>
+        <span class="format-pill">mp3, wav, flac</span>
+      </div>
+
+      <div class="action-stack">
+        <button type="button" class="action-btn" data-nav="screen-05-recording">analyze recording</button>
+      </div>
+    </section>
+
+    <!-- 05.2 - recording analyzer incompatible -->
+    <section id="screen-05-2-incompatible" class="screen" data-screen="05.2 - recording analyzer incompatible">
+      <header class="screen-header">
+        <button type="button" class="back-btn" data-back aria-label="Go back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+        <h1 class="display-title">recording analyzer</h1>
+        <p class="subtitle">choose a recording of an isolated guitar to identify the played chords:</p>
+      </header>
+
+      <button type="button" class="upload-panel error-panel" role="alert" data-nav="screen-05-recording">
+        <span class="status-ring small-ring error-ring">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13" />
+            <circle cx="6" cy="18" r="3" />
+            <circle cx="18" cy="16" r="3" />
+          </svg>
+        </span>
+        <span class="error-copy centered-error">
+          <span class="error-highlight">incompatible file format,</span><br />
+          please choose one of the formats listed below:<br />
+          <strong class="error-highlight">mp3, wav, flac</strong>
+        </span>
+      </button>
+
+      <div class="action-stack push-bottom">
+        <button type="button" class="action-btn" data-nav="screen-05-recording">analyze recording</button>
+      </div>
+    </section>
+
+    <!-- 06 - recording analysis success -->
+    <section id="screen-06-recording-success" class="screen" data-screen="06 - recording analysis success">
+      <header class="screen-header">
+        <button type="button" class="back-btn" data-back aria-label="Go back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+        <h1 class="display-title">recording analysis results</h1>
+        <p class="subtitle">your recording has been analyzed</p>
+      </header>
+
+      <div class="file-summary-card">
+        <div class="file-summary-top">
+          <span class="status-ring small-ring">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13" />
+              <circle cx="6" cy="18" r="3" />
+              <circle cx="18" cy="16" r="3" />
+            </svg>
+          </span>
+          <span id="result-file-name" class="file-name-label">your_recording.wav</span>
+        </div>
+        <p id="result-duration" class="duration-label">duration: 0:20s</p>
+      </div>
+
+      <div class="section-block">
+        <h2 class="section-heading">detected chords</h2>
+        <div class="detected-chords-list">
+          <button type="button" class="chord-row-btn" data-select-chord="Dmaj">
+            <span class="chord-row-name">Dmaj</span>
+            <span class="chord-row-time">0:03</span>
+          </button>
+          <button type="button" class="chord-row-btn" data-select-chord="Emin">
+            <span class="chord-row-name">Emin</span>
+            <span class="chord-row-time">0:07</span>
+          </button>
+          <button type="button" class="chord-row-btn" data-select-chord="Amaj">
+            <span class="chord-row-name">Amaj</span>
+            <span class="chord-row-time">0:14</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="action-stack compact-gap">
+        <button type="button" class="action-btn" data-nav="screen-07-suggestion">suggest subsequent chord</button>
+        <button type="button" class="action-btn" data-nav="screen-05-recording">analyze another recording</button>
+        <button type="button" class="action-btn" data-nav="screen-01-home">go home</button>
+      </div>
+    </section>
+
+    <!-- 07 - subsequent chord suggestion -->
+    <section id="screen-07-suggestion" class="screen" data-screen="07 - subsequent chord suggestion">
+      <header class="screen-header">
+        <h1 class="display-title">subsequent chord suggestion</h1>
+        <p id="starting-chord-label" class="subtitle">starting chord: Cmaj7</p>
+      </header>
+
+      <div class="suggestion-cards">
+        <button type="button" class="suggestion-card" data-select-chord="Amin">Amin</button>
+        <button type="button" class="suggestion-card" data-select-chord="Cadd9">Cadd9</button>
+      </div>
+
+      <div class="action-stack push-bottom">
+        <button type="button" class="action-btn" data-nav="screen-01-home">go home</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
