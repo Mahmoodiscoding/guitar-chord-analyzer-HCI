@@ -440,9 +440,12 @@
     display: flex;
     align-items: center;
     gap: 20px;
-    cursor: pointer;
     margin-bottom: 26px;
     text-align: left;
+  }
+  
+  label.upload-panel {
+    cursor: pointer;
   }
   
   .upload-panel.error-panel {
@@ -546,7 +549,7 @@
     color: var(--text-primary);
   }
   
-  /* Subsequent Chord Suggestion */
+  /* Subsequent Chord Suggestion (Non-clickable display cards) */
   .suggestion-cards {
     display: flex;
     flex-direction: column;
@@ -565,15 +568,9 @@
     font-weight: 500;
     font-size: 32px;
     color: var(--accent-chord);
-    cursor: pointer;
-    transition: border-color 0.16s ease, transform 0.12s ease;
-  }
-  
-  .suggestion-card:hover {
-    border-color: var(--accent-violet);
-  }
-  
-  .suggestion-card:active {
-    transform: scale(0.99);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
   }
   
